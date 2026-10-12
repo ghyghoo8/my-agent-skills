@@ -1,6 +1,6 @@
 ---
 name: documentation-and-adrs
-description: Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features, or when you need to record context that future engineers and agents will need to understand the codebase.
+description: Writes and maintains project documentation and ADRs. Use to draft or record significant decisions, revise or supersede existing ADRs, document changed public APIs or shipped behavior, or preserve context needed to understand the codebase.
 ---
 
 # Documentation and ADRs
@@ -13,6 +13,7 @@ Document decisions, not just code. The most valuable documentation captures the 
 
 - Making a significant architectural decision
 - Choosing between competing approaches
+- Drafting, reviewing, correcting or superseding an ADR
 - Adding or changing a public API
 - Shipping a feature that changes user-facing behavior
 - Onboarding new team members (or agents) to the project
@@ -22,82 +23,29 @@ Document decisions, not just code. The most valuable documentation captures the 
 
 ## Architecture Decision Records (ADRs)
 
-ADRs capture the reasoning behind significant technical decisions. They're the highest-value documentation you can write.
+Capture one significant decision and its rationale. Use ADRs for decisions whose
+constraints, trade-offs or reversal cost need durable context; ordinary local
+edits and already documented conventions do not need another ADR.
 
-### When to Write an ADR
+For ADR writing or maintenance, read [ADR lifecycle](references/adr-lifecycle.md).
+It covers existing conventions, a compact fallback template, draft iteration,
+acceptance evidence, corrections, replacement and partial replacement.
 
-- Choosing a framework, library, or major dependency
-- Designing a data model or database schema
-- Selecting an authentication strategy
-- Deciding on an API architecture (REST vs. GraphQL vs. tRPC)
-- Choosing between build tools, hosting platforms, or infrastructure
-- Any decision that would be expensive to reverse
+Work only on the requested or affected decisions. Preserve the project's location,
+format, numbering and decision authority; use the default only when no convention
+exists. Reuse a draft for the same decision. Keep accepted history and distinguish
+a correction from a substantive new decision.
 
-### Match the existing convention first
+An ADR records a decision; writing it does not accept a proposal, authorize
+implementation or satisfy an unmet architecture gate. Reuse valid existing
+acceptance without asking again. Recording an accepted unchanged decision stays
+with this documentation owner; an actual proposed boundary change retains
+[architecture triage](../modular-architecture-design/SKILL.md)'s existing owner
+and exit conditions.
 
-Before creating an ADR, inspect the available repository context for an established convention — existing ADRs, project instructions, and ADR-related configuration or tooling (e.g. an `.adr-dir` file). An established convention overrides the defaults below. Match:
-
-- **Location and format** — e.g. `docs/adr/*.md`, `Documentation/Decisions/*.rst`, a MADR layout, or an `adr-tools` setup. Match the existing directory, file extension, and markup (Markdown vs reStructuredText).
-- **Numbering and naming** — continue the existing sequence and filename pattern (`ADR-004-Title.rst`, `0004-title.md`, …); don't restart at 001 or introduce a second scheme.
-- **Section headings** — reuse the project's heading set rather than imposing this template's.
-
-If the available evidence conflicts, surface the conflict rather than silently introducing another scheme. Only when no convention can be established do you apply the default below.
-
-### ADR Template
-
-Store ADRs in `docs/decisions/` with sequential numbering (unless the project already uses another location — see above):
-
-```markdown
-# ADR-001: Use PostgreSQL for primary database
-
-## Status
-Accepted | Superseded by ADR-XXX | Deprecated
-
-## Date
-2025-01-15
-
-## Context
-We need a primary database for the task management application. Key requirements:
-- Relational data model (users, tasks, teams with relationships)
-- ACID transactions for task state changes
-- Support for full-text search on task content
-- Managed hosting available (for small team, limited ops capacity)
-
-## Decision
-Use PostgreSQL with Prisma ORM.
-
-## Alternatives Considered
-
-### MongoDB
-- Pros: Flexible schema, easy to start with
-- Cons: Our data is inherently relational; would need to manage relationships manually
-- Rejected: Relational data in a document store leads to complex joins or data duplication
-
-### SQLite
-- Pros: Zero configuration, embedded, fast for reads
-- Cons: Limited concurrent write support, no managed hosting for production
-- Rejected: Not suitable for multi-user web application in production
-
-### MySQL
-- Pros: Mature, widely supported
-- Cons: PostgreSQL has better JSON support, full-text search, and ecosystem tooling
-- Rejected: PostgreSQL is the better fit for our feature requirements
-
-## Consequences
-- Prisma provides type-safe database access and migration management
-- We can use PostgreSQL's full-text search instead of adding Elasticsearch
-- Team needs PostgreSQL knowledge (standard skill, low risk)
-- Hosting on managed service (Supabase, Neon, or RDS)
-```
-
-### ADR Lifecycle
-
-```
-PROPOSED → ACCEPTED → (SUPERSEDED or DEPRECATED)
-```
-
-- **Don't delete old ADRs.** They capture historical context.
-- When a decision changes, write a new ADR that references and supersedes the old one.
+When relevant code or constraints differ from the recorded decision, report the
+specific drift and available acceptance evidence. Do not silently rewrite the
+decision to match the code or change the code merely to match the ADR.
 
 ## Inline Documentation
 
@@ -288,6 +236,15 @@ General handoffs do not inherit milestone-only prerequisites. Ordinary documenta
 explicit document-only scope, and already authorized execution retain their
 existing workflow without an additional offer.
 
+## Prose Review
+
+After checking technical content, preserve names, values, units, commands, links,
+conditions, trade-offs and uncertainty while removing stock phrasing and repeated
+summaries. Compare edits with their sources; flag unsupported facts instead of
+adding stronger guarantees. Check affected examples by inspection or an authorized,
+bounded check; a documentation request does not authorize destructive commands or
+unrelated execution.
+
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -312,9 +269,7 @@ existing workflow without an additional offer.
 
 After documenting:
 
-- [ ] ADRs exist for all significant architectural decisions
-- [ ] README covers quick start, commands, and architecture overview
-- [ ] API functions have parameter and return type documentation
-- [ ] Known gotchas are documented inline where they matter
-- [ ] No commented-out code remains
-- [ ] Project rule files (`AGENTS.md` or the host's equivalent) are current and accurate
+- [ ] Changed documentation preserves verified facts, decision scope, trade-offs and uncertainty
+- [ ] Affected ADRs follow existing conventions; their status has appropriate evidence and replacement links preserve any still-active scope
+- [ ] Requested README, API, inline or project-rule updates are accurate and linked to their existing owners
+- [ ] References resolve and the requested scope is complete, without unrelated documentation or code cleanup

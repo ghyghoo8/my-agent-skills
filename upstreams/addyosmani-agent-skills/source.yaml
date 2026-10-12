@@ -9,7 +9,7 @@ license:
   spdx: MIT
   notice_file: plugins/my-agent-skills/THIRD_PARTY_NOTICES.md
 baseline_commit: 7cb7a20bb38b199728d456999c725a0488490ab6
-reviewed_through_commit: dc27a9c2e13721158157632de61b4106c6c2a2a1
+reviewed_through_commit: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
 
 import_policy:
   default: deny
@@ -25,14 +25,16 @@ mappings:
     allowlist_mode: exact-artifact-id
     default_last_applied_commit: f63ec56a3cc936408d792956ae583c3c96a825bd
     artifact_commit_overrides:
+      api-and-interface-design: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
       context-engineering: dc27a9c2e13721158157632de61b4106c6c2a2a1
       deprecation-and-migration: 1c760d643497e9da289300e5eb2f5aca861503f7
-      frontend-ui-engineering: dc27a9c2e13721158157632de61b4106c6c2a2a1
+      documentation-and-adrs: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
+      frontend-ui-engineering: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
       observability-and-instrumentation: dc27a9c2e13721158157632de61b4106c6c2a2a1
       performance-optimization: 1c760d643497e9da289300e5eb2f5aca861503f7
       planning-and-task-breakdown: 1c760d643497e9da289300e5eb2f5aca861503f7
-      security-and-hardening: dc27a9c2e13721158157632de61b4106c6c2a2a1
-      shipping-and-launch: dc27a9c2e13721158157632de61b4106c6c2a2a1
+      security-and-hardening: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
+      shipping-and-launch: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
       spec-driven-development: dc27a9c2e13721158157632de61b4106c6c2a2a1
     allowlist:
       - api-and-interface-design
@@ -79,6 +81,9 @@ mappings:
       - testing-patterns.md
 
 downstream_adaptations:
+  - Keep ADR writing and iterative maintenance with the documentation owner; load lifecycle details only for affected ADR tasks, preserve local conventions and accepted history, distinguish corrections from substantive full or partial replacements, and keep acceptance evidence separate from implementation authority without a watcher or universal ADR gate.
+  - Preserve source details, conditions, trade-offs and uncertainty during prose review; check affected examples only by inspection or authorized bounded execution, and keep documentation verification scoped to requested changes.
+  - Retain application-specific SameSite and CSRF requirements, project-approved privacy paths and supported signature verification; missing signature evidence warrants investigation rather than a compromise verdict. Selectively accept example corrections without importing mandatory review mutations, cross-turn approval or a duplicate performance reference; record the complete range in reviews/2026-10-12.md.
   - Load performance implementation examples from symptom-specific sections of the existing shared reference only when needed; retain measurement, safety, authorization, correctness and keep-or-revert decisions in the Skill entrypoint.
   - Reuse verified official documentation within the same task, confirmed version and covered feature/API; preserve source URLs, version applicability and findings, and fetch affected pages for missing evidence, version drift, uncovered APIs or conflicts without adding caching infrastructure.
   - Check existing or planned duplicate implementations by semantic equivalence and dependency cost, preserving separate domain handlers and scoped local extraction; keep reused business enums, associated types, labels and ordering under one domain/module owner while retaining local-only values and distinct enum semantics; keep local contracts in code comments and durable development conventions concise, linked and loaded on demand.

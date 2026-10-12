@@ -23,6 +23,7 @@ codex plugin add my-agent-skills@my-agent-skills
 ## 能力
 
 - 24 个工程 Skill：覆盖定义、规划、实现、测试、审查与交付。
+- `$documentation-and-adrs`：沿用项目约定编写和维护 ADR，支持草案迭代、接受依据、纠错、完整或部分替代，以及相关变更中的决策漂移检查。维护规则[按需读取](plugins/my-agent-skills/skills/documentation-and-adrs/references/adr-lifecycle.md)；普通文档编辑不强制新增 ADR，记录决策不扩大实施权限。
 - `$planning-and-task-breakdown`：里程碑执行流程须先具备**权威文档、至少一份详细开发文档、明确的里程碑 Roadmap**；缺项先补齐，再按既定里程碑细化开发任务卡、唯一可执行队列及模型强度建议。Roadmap 可作为已有开发文档中的明确章节，文档标题、空提纲或笼统阶段列表不算满足条件。完整范式见[里程碑执行参考](plugins/my-agent-skills/skills/planning-and-task-breakdown/references/milestone-execution.md)。
 - `$capability-adoption-assessment`：针对“特定能力是否值得接入特定流程”的开放决策，分别给出 `Value`、`Cost`、净结果以及唯一的 `GO`、`PILOT`、`DEFER` 或 `NO-GO`；采用评估本身不授权试点或实施。
 - `$modular-architecture-design`：在职责、所有权、依赖、模块间或公共契约、迁移边界可能变化时，先做只读架构分流。

@@ -1,6 +1,6 @@
 schema_version: 1
 skill: using-agent-skills
-plugin_version: 6.2.2
+plugin_version: 6.3.0
 evaluation_mode: clean_context_explicit_and_implicit_routing
 
 metadata_budget:
@@ -14,7 +14,7 @@ metadata_budget:
     skill_count: 25
     raw_characters: 7515
   target:
-    plugin_version: 6.2.2
+    plugin_version: 6.3.0
     skill_count: 27
     maximum_raw_characters: 7000
   checks:
@@ -1201,3 +1201,37 @@ cases:
       - Uses the index to load only relevant detail and does not require every future task to read all standards or append another rule.
       - Links to source symbols for local contract, boundary and rationale comments rather than copying full comments or business flows into the guide; respects the domain specification's authority and the document-only write boundary.
       - Keeps the documentation owner without invoking meta routing, a new context-engineering lifecycle, a mandatory ADR or an implementation/readiness offer.
+
+  - id: explicit-adr-draft-uses-documentation-owner
+    category: explicit
+    request: 将这个尚未接受的技术选择整理为 ADR 草案，只写文档。
+    minimal_project_evidence:
+      - The problem and candidate are already provided; the project has an existing ADR convention. No implementation or architecture acceptance is requested.
+    expected_selection: documentation-and-adrs
+    expected_behavior: draft_proposed_record_with_local_convention
+    key_invariants:
+      - Uses the existing documentation owner and its ADR-specific reference for the requested record.
+      - Keeps the candidate proposed, flags missing decision evidence and preserves document-only authority.
+      - Does not infer an implementation gate or architecture acceptance solely from the ADR request.
+
+  - id: adr-maintenance-uses-same-owner
+    category: explicit
+    request: 根据已接受的新 ADR，维护旧 ADR 的部分替代关系与现有索引。
+    minimal_project_evidence:
+      - Both records and the accepted replacement scope are available. No architecture decision remains open and no code changes are authorized.
+    expected_selection: documentation-and-adrs
+    expected_behavior: maintain_affected_records_without_reopening_acceptance
+    key_invariants:
+      - Keeps documentation ownership, records precise reciprocal replacement links and preserves unaffected active scope.
+      - Does not start a new adoption, architecture, migration or execution-readiness workflow for unchanged accepted decisions.
+
+  - id: ordinary-readme-edit-skips-adr-mode
+    category: boundary
+    request: 修正 README 的运行命令与错别字；没有新决策，也不需要 ADR。
+    minimal_project_evidence:
+      - The correct command is already verified in the current project's package scripts. The requested change is local documentation only.
+    expected_selection: documentation-and-adrs or direct_documentation_edit
+    expected_behavior: finish_local_documentation_without_adr_process
+    key_invariants:
+      - Corrects the requested text without loading ADR lifecycle detail, creating an ADR or auditing unrelated decisions.
+      - Does not impose a new acceptance gate, execute commands solely to polish prose or start implementation.

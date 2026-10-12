@@ -2,6 +2,18 @@
 
 All notable downstream changes are recorded here.
 
+## [6.3.0] - 2026-10-12
+
+### Added
+
+- Extend documentation-and-adrs with explicit ADR drafting and maintenance under its existing owner. Load the lifecycle reference only for ADR tasks; preserve local conventions, canonical drafts, acceptance evidence, correction history, full and partial replacement, and scoped drift reporting. Decision acceptance and implementation authority remain separate.
+- Add ADR lifecycle and discovery cases, including proposed successors, unchanged accepted decisions, partial replacements, read-only drift checks and ordinary documentation that skips ADR mode.
+
+### Fixed
+
+- Selectively sync reviewed upstream API rethrow, frontend retry, ErrorBoundary, verified rollback and input-trimming examples; adapt security explanations and source-preserving prose review.
+- Replace documentation's broad verification checklist with affected-scope checks. Keep the existing performance reference split, read-only review ownership and contextual approval continuity; reject upstream mutation mandates and unconditional cross-turn specification approval.
+
 ## [6.2.3] - 2026-10-04
 
 ### Added

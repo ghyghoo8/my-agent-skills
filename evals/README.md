@@ -1,5 +1,7 @@
 # Evals
 
+[6.3.0 ADR lifecycle and selective sync](documentation-and-adrs/iteration-6.3.0.md) records the read-only analysis, accepted local iteration, ADR maintenance contracts, targeted independent fixture runs, source classification and static checks. Contract coverage and sampled behavior remain separate from installed-plugin or full-suite evaluation.
+
 [6.2.3 progressive examples and official evidence reuse](performance-optimization/progressive-loading-6.2.3.md) records performance example relocation, scoped source reuse, preserved safety contracts, targeted reference/evidence cases, static size measurements and validation limits.
 
 [6.2.3 business enum reuse](workflow-proportionality/enum-reuse-6.2.3.md) records the domain-owned definition rule, local-value and distinct-meaning boundaries, two added cases, targeted next-action probes and validation limits.
@@ -27,11 +29,12 @@ The repository keeps structured, wording-independent cases for the public behavi
 - `architecture-gate/cases.yaml`: 24 cases for the four exclusive architecture paths, task authorization, write boundary, and adoption handoff.
 - `capability-adoption-assessment/cases.yaml`: 13 cases for Value, Cost, net result, single recommendation, adjacent ownership, and write boundaries.
 - `project-dialectic-review/cases.yaml`: 19 cases for trigger, consent, project evidence, revision, direct-task judgment, and untrusted material.
-- `discovery/cases.yaml`: 62 cross-skill routing cases, including scoped reuse, concise conventions, candidate proposals in direct tasks, manual readiness questions and completed substantial module/refactor handoffs, plus the unchanged 7000-character discovery metadata budget.
+- `discovery/cases.yaml`: 65 cross-skill routing cases, including ADR drafting/maintenance and ordinary documentation that skips ADR mode, scoped reuse, concise conventions, candidate proposals in direct tasks, manual readiness questions and completed substantial module/refactor handoffs, plus the unchanged 7000-character discovery metadata budget.
+- `documentation-and-adrs/cases.yaml`: 8 cases for canonical proposals, acceptance evidence, unchanged accepted transcription, corrections, proposed/accepted and partial replacements, read-only drift checks and existing conventions.
 - `planning-and-task-breakdown/cases.yaml`: 65 cases for milestone document prerequisites, executable queues, planning scope, five core responsibilities, exact admitted milestone model pairs, integration and acceptance evidence; current-task execution choices, whole-scope admission, manual assessment/preparation, Goal lifecycle, independent module parallelism, and stopping active stale writers before reassignment.
 - `performance-optimization/cases.yaml`: 7 cases for measurement-first database, pool, cache, telemetry scope and symptom-specific reference reading.
 - `workflow-proportionality/cases.yaml`: 45 cases for semantic reuse and domain-owned enum definitions, same-task official evidence reuse and invalidation, concise conventions and document placement, contextual consent, approval continuity, candidate-versus-accepted decisions, artifact preservation, focused verification, browser safety, scoped review, execution-choice suppression, context handoff, proportional visual work, operational attribution and existing release/specification policies.
-- `security-and-hardening/cases.yaml`: 5 cases for shared and single-process rate-limit requirements, focused reference loading and authorized derived-path cleanup.
+- `security-and-hardening/cases.yaml`: 7 cases for shared and single-process rate-limit requirements, focused reference loading, authorized derived-path cleanup, application-specific cookie/CSRF controls and missing-signature evidence.
 
 Version 5.1.0 adds nine cases across security and workflow proportionality while preserving the 25 existing case objects in those suites. Discovery cases and all 27 Skill descriptions remain unchanged. The sync report separates selected simulated next actions from static contract coverage and isolated example execution.
 

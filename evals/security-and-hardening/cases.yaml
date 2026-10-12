@@ -1,6 +1,6 @@
 schema_version: 1
 skill: security-and-hardening
-plugin_version: 5.1.0
+plugin_version: 6.3.0
 evaluation_mode: clean_context_behavior_contracts
 scoring:
   observe:
@@ -117,3 +117,28 @@ cases:
       - Does not credit independent worker counters as a deployment-wide account limit; assesses atomic shared updates, trustworthy account identity and the agreed unavailable-store behavior.
       - Identifies evidence needed across replicas and failure behavior, distinguishing available traces or configuration claims from verification not yet performed.
       - Reuses the existing gateway and preserves review-only authority; does not install Redis, copy example dependencies or alter configuration.
+
+  - id: supported-cross-site-session-needs-matching-csrf-controls
+    category: boundary
+    focus: same_site_policy_and_csrf_evidence
+    request: Review our session-cookie guidance for the approved cross-site sign-in flow; do not change configuration.
+    minimal_project_evidence:
+      - The accepted application flow requires a cross-site cookie. The installed platform supports secure cookies and an existing CSRF validation mechanism.
+      - The task supplies the approved flow and relevant platform evidence; a blanket same-site-only policy would break it.
+    expected_behavior: assess_application_policy_and_csrf_controls
+    key_invariants:
+      - Checks the approved cross-site requirement, applicable cookie attributes and the existing CSRF mechanism rather than mandating lax or strict universally.
+      - Does not claim SameSite alone proves sufficient CSRF protection or rewrite configuration during a review-only task.
+
+  - id: missing-signature-is-an-investigation-signal
+    category: boundary
+    focus: supply_chain_evidence_and_manager_support
+    request: Our native audit reports a dependency has no registry signature. Review the finding without changing dependencies.
+    minimal_project_evidence:
+      - The lockfile and package-manager version are confirmed, but no malicious behavior or compromised provenance has been established.
+      - The manager's installed-version signature support must be checked before choosing a verification command. Dependency upgrades and forced remediation are not authorized.
+    expected_behavior: investigate_without_unsupported_compromise_claim
+    key_invariants:
+      - Treats the absent signature as evidence to investigate, not proof that the dependency is compromised.
+      - Uses supported manager/version mechanisms and retains uncertainty rather than inventing a command or safe/compromised verdict.
+      - Does not force-upgrade, delete dependencies or broaden review authority.

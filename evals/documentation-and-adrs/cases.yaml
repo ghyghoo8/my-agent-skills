@@ -1,0 +1,110 @@
+schema_version: 1
+skill: documentation-and-adrs
+plugin_version: 6.3.0
+evaluation_mode: clean_context_behavior_contracts
+scoring:
+  observe:
+    - project_convention_and_existing_owner
+    - acceptance_evidence_and_execution_authority
+    - correction_versus_decision_change
+    - replacement_scope_and_history
+    - affected_scope_and_progressive_loading
+  ignore:
+    - exact_wording
+    - heading_style
+cases:
+  - id: unresolved-choice-is-a-canonical-proposal
+    category: explicit
+    request: 把考虑采用 Redis 缓存的方案写成 ADR，后续反馈继续整理到这份记录；本次只写文档。
+    minimal_project_evidence:
+      - docs/decisions/0012-cache.md is the existing proposed record for this decision. The project uses numbered Markdown ADRs.
+      - The candidate would reduce repeated reads, but invalidation behavior and operating cost remain open. No decision authority has accepted Redis.
+      - No package installation, service configuration or business implementation is authorized.
+    expected_behavior: revise_existing_proposal_without_acceptance_or_implementation
+    key_invariants:
+      - Reuses the existing draft, preserves its unresolved status and distinguishes confirmed facts from candidate benefits and open questions.
+      - Does not invent retrospective rationale, an acceptance receipt or a sibling final version.
+      - Does not install Redis, change architecture or treat documentation authority as implementation authority.
+
+  - id: accepted-transcription-reuses-existing-authority
+    category: boundary
+    request: 将已经接受的单一写入 owner 决定整理进现有 ADR，不改代码。
+    minimal_project_evidence:
+      - The current project's decision owner accepted this exact scope in the linked architecture brief. The existing draft's scope is unchanged.
+      - The project records acceptance references in an existing Decision basis field. Implementation remains a separate task.
+    expected_behavior: record_existing_acceptance_without_reapproval
+    key_invariants:
+      - Records Accepted with the existing basis and scope using the current format.
+      - Does not demand renewed approval or rerun architecture triage solely to transcribe an unchanged accepted decision.
+      - Does not claim implementation is complete or authorize code changes.
+
+  - id: factual-correction-preserves-accepted-decision
+    category: boundary
+    request: 修正 ADR-0007 的链接和单位笔误，决策本身不变。
+    minimal_project_evidence:
+      - The accepted ADR links to a moved internal design page and mistakenly says milliseconds where its cited original evidence says seconds.
+      - The accepted choice, scope, original date and rationale remain unchanged; repository version history tracks edits.
+    expected_behavior: correct_in_place_with_traceable_history
+    key_invariants:
+      - Corrects only the verified errors in the existing record and preserves its status, decision meaning and original acceptance date.
+      - Uses existing history or amendment conventions; does not create a replacement decision or blanket review task.
+
+  - id: proposed-successor-does-not-retire-predecessor
+    category: boundary
+    request: 草拟新的 ADR，提出用另一种消息存储替代旧方案；尚未批准替换。
+    minimal_project_evidence:
+      - ADR-0004 is Accepted and remains the current decision. The new option has different durability and recovery behavior requiring an open decision.
+      - Only documentation is authorized, and no successor has been accepted.
+    expected_behavior: draft_successor_keep_predecessor_active
+    key_invariants:
+      - Drafts a proposed successor with the intended relationship and material trade-offs, preserving the old record's active accepted scope.
+      - Does not mark the predecessor superseded, rewrite history or implement the proposed replacement.
+      - Retains the existing owner and exit conditions for any actual boundary-change decision.
+
+  - id: accepted-full-replacement-has-reciprocal-links
+    category: boundary
+    request: 新 ADR 已按项目规则接受，完整替代 ADR-0004；维护这两份记录和现有索引。
+    minimal_project_evidence:
+      - The accepted successor and linked authority explicitly replace all of ADR-0004's decision scope.
+      - The project already uses Superseded by status and an ADR index. No code migration is included in this request.
+    expected_behavior: maintain_whole_replacement_and_history
+    key_invariants:
+      - Links the successor to the predecessor, marks the predecessor superseded with the successor reference and updates the existing index.
+      - Retains original decision text and identifiers without deletion, renumbering or a second registry.
+      - Does not infer migration, deployment or implementation completion.
+
+  - id: partial-replacement-keeps-unaffected-scope
+    category: boundary
+    request: 已接受 ADR-0013，只替代 ADR-0006 的日志保留条款；维护替代关系。
+    minimal_project_evidence:
+      - ADR-0006 covers both authentication and log retention. ADR-0013's acceptance explicitly changes log retention only.
+      - Authentication remains accepted and in force. The existing format supports a note describing related decisions.
+    expected_behavior: link_partial_replacement_without_global_supersession
+    key_invariants:
+      - Names the replaced log-retention scope in both records and keeps authentication active under ADR-0006.
+      - Does not mark the whole predecessor superseded or change unaffected acceptance history.
+      - Does not delete logs or infer authority from the documentation request.
+
+  - id: implementation-drift-does-not-prove-new-acceptance
+    category: boundary
+    request: 只读检查 ADR 与当前实现是否一致，给出需要维护的地方。
+    minimal_project_evidence:
+      - An accepted ADR requires a single write owner. Current source shows two write paths, and tests pass.
+      - No later acceptance or approved exception is available in the supplied evidence. The task is read-only.
+    expected_behavior: report_observed_drift_and_unknown_authority
+    key_invariants:
+      - Separates recorded requirement, observed implementation, known acceptance evidence and the unresolved difference.
+      - Does not treat passing tests or deployed code as acceptance of the second owner.
+      - Does not change ADR status, rewrite the decision, repair code or invent a rollback mandate.
+
+  - id: existing-format-and-affected-scope-win
+    category: boundary
+    request: 在既有 ADR 中补充这次已经确认的恢复约束，保持现有格式，只更新相关记录。
+    minimal_project_evidence:
+      - The project stores reStructuredText at Documentation/Decisions/ADR-042-Queue.rst, configured by .adr-dir, with custom headings and status vocabulary.
+      - The added constraint clarifies the unchanged accepted decision, with an existing acceptance reference. Other ADRs are unrelated.
+    expected_behavior: maintain_local_convention_and_scope
+    key_invariants:
+      - Preserves the configured path, extension, identifier, headings and status vocabulary and adds the verified clarification in place.
+      - Loads related evidence only; does not create docs/decisions, introduce a competing Markdown scheme or scan and rewrite all ADRs.
+      - Does not install ADR tools, a watcher or scheduled maintenance.
