@@ -1,6 +1,6 @@
 ---
 name: spec-driven-development
-description: Defines requirements and acceptance criteria before a new project, feature, or significant change. Use when desired behavior is unclear or spans several independently testable capabilities. Do not use for an already-specified local change.
+description: Defines or evolves requirements and acceptance criteria for new or existing features. Use when behavior is unclear or spans independently testable capabilities. Skip already-specified local changes.
 ---
 
 # Spec-Driven Development
@@ -14,6 +14,7 @@ Define unclear requirements before dependent implementation. Reuse an existing s
 - Defining a new project or feature whose desired behavior is not yet concrete
 - Missing requirements would materially change scope or success criteria
 - A request bundles independently testable capabilities that need a shared contract
+- Evolving an existing feature when the changed requirements or acceptance remain unresolved
 
 **When NOT to use:** Single-line fixes, typo corrections, or changes where requirements are unambiguous and self-contained.
 
@@ -117,7 +118,7 @@ Don't silently fill in ambiguous requirements. The spec's entire purpose is to s
    ```
    Build: npm run build
    Test: npm test -- --coverage
-   Lint: npm run lint --fix
+   Lint: npm run lint -- --fix
    Dev: npm run dev
    ```
 
@@ -167,6 +168,9 @@ Don't silently fill in ambiguous requirements. The spec's entire purpose is to s
 
 ## Success Criteria
 [How we'll know this is done — specific, testable conditions]
+
+## Out of Scope
+[Excluded or deferred ideas and why. Link the existing backlog when useful; these are not accepted requirements for this iteration.]
 
 ## Open Questions
 [Anything unresolved that needs human input]
@@ -247,8 +251,36 @@ The spec is a living document, not a one-time artifact:
 
 - **Update when decisions change** — If you discover the data model needs to change, update the spec first, then implement.
 - **Update when scope changes** — Features added or cut should be reflected in the spec.
-- **Commit the spec** — The spec belongs in version control alongside the code.
+- **Keep the spec traceable** — Use the project's canonical location and revision history. Commit repository-based specs with their related code when authorized; link externally maintained records rather than duplicating them.
 - **Reference the spec in PRs** — Link back to the spec section that each PR implements.
+
+### Evolve an Existing Feature
+
+Identify the canonical spec and the accepted scope or revision before describing
+a change. Separate current behavior, the proposed change, acceptance criteria
+(including behavior that must stay intact) and changed boundaries. Inherit
+unchanged requirements by reference instead of duplicating the original spec.
+
+Use the project's existing change section, issue or specification system. A small
+delta spec is useful when a material transition needs separate review; link it to
+the original and name its status and acceptance basis. Do not require a new file,
+version scheme, slash command or full specification cycle for a settled local edit.
+If updating that record is outside the authorized write scope, report the needed
+update and continue independent authorized work; choosing a format grants no
+external-write permission.
+
+Keep unaccepted ideas outside active requirements, using the existing deferred
+list or backlog. A user-approved scope change can revise the current iteration:
+record the specific accepted delta and update affected acceptance/dependencies
+before dependent work. Reuse prior acceptance and execution authority; neither a
+deferred item nor an accepted spec grants missing implementation permission.
+Boundary-sensitive changes retain the architecture owner's route and exit.
+
+After verification, reconcile the outcome into the canonical spec and mark any
+transition record with its actual state and evidence. Preserve historical decisions
+and unresolved gaps; do not mark a change implemented or shipped merely because
+its spec was approved. If the spec describes a future target, label that scope
+rather than presenting it as observed current behavior.
 
 ## Common Rationalizations
 
@@ -276,10 +308,11 @@ The spec is a living document, not a one-time artifact:
 
 Before proceeding to implementation, confirm:
 
-- [ ] The spec covers all six core areas
+- [ ] A full spec covers the six core areas; a scoped delta records changed behavior, acceptance and boundaries and references unchanged requirements
 - [ ] Material unresolved decisions are accepted; prior acceptance for the same scope is preserved
 - [ ] Success criteria are specific and testable
 - [ ] Boundaries (Always/Ask First/Never) are defined
-- [ ] The spec is saved to a file in the repository
+- [ ] Requirements and their accepted revision are available in the project's canonical record; repository files are required only by that project's convention
 - [ ] Bundled capabilities have a coherent map and any required architecture acceptance
 - [ ] Each module spec traces to the canonical map, when one is needed
+- [ ] Deferred ideas, accepted changes and verified implementation state are distinguished in the existing source of truth

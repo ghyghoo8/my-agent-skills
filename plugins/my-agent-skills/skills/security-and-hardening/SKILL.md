@@ -37,7 +37,7 @@ Controls bolted on without a threat model are guesses. Before hardening, spend f
 
 4. **Write abuse cases next to use cases.** For each feature, ask "how would I misuse this?" — then make that your first test.
 
-If you can't name the trust boundaries for a feature, you're not ready to secure it. This is OWASP **A04: Insecure Design** — most breaches begin in design, not code.
+If you can't name the trust boundaries for a feature, you're not ready to secure it. Missing threat modeling is an example of OWASP **A06:2025 Insecure Design**.
 
 ## The Three-Tier Boundary System
 
@@ -85,13 +85,13 @@ The rules below are the workflow; examples live in [references/hardening-pattern
 
 - Parameterize every query. Never build SQL, NoSQL, or shell commands from input strings.
 - Encode output through the framework's auto-escaping. If raw HTML is unavoidable, sanitize with an allowlist sanitizer first.
-- Check **authorization** on every request, not just authentication: the authenticated user must own, or be permitted on, the specific resource (A01, IDOR).
+- Check **authorization** on every request, not just authentication: the authenticated user must own, or be permitted on, the specific resource (OWASP A01:2025, Broken Access Control).
 
 Patterns: [Injection](references/hardening-patterns.md#injection), [XSS](references/hardening-patterns.md#cross-site-scripting-xss), [Access control](references/hardening-patterns.md#broken-access-control).
 
 ### Authentication and sessions
 
-- Hash passwords with bcrypt (≥12 rounds), scrypt, or argon2. The session secret comes from the environment, never from code.
+- Hash passwords with bcrypt (≥12 rounds), scrypt, or argon2. Load the session secret from project configuration, never from code; fail startup if it is missing.
 - Session cookies are `httpOnly` and `secure`, with a bounded `maxAge`. Choose an explicit `sameSite` policy for the application's cross-site requirements and verify the required CSRF controls; `sameSite` alone does not establish adequate protection.
 
 Pattern: [Authentication](references/hardening-patterns.md#broken-authentication).
@@ -142,7 +142,7 @@ Pattern: [Secrets management](references/hardening-patterns.md#secrets-managemen
 1. **Find the installation boundary and manager.** Use the workspace root that owns the lockfile, or an independent nested project only when it is outside that workspace. Corroborate `packageManager` (when present), the lockfile, and CI; stop on disagreement or competing lockfiles. Pin the manager version.
 2. **Block dependency scripts before first execution.** Bootstrap with scripts disabled or a documented fail-closed policy, inspect the pending script source, approve only the minimum, commit the policy, then verify with a clean frozen/immutable install. Never blanket-approve.
 3. **Run the native audit against the committed lockfile before every release.** Triage critical/high by **reachability** (runtime, build, test, deploy paths) and fix availability. Never apply forced remediation (`npm audit fix --force` or equivalent) automatically, since forced fixes may cross declared dependency ranges; preview, read changelogs, test each upgrade. Document every deferral with a reason and a review date.
-4. **Audits only match known advisories.** They do not catch a newly malicious or typosquatted package (`cross-env` vs `crossenv`). Review new dependencies, lockfile diffs, and script-policy changes together: ownership, maintenance, release age, provenance, transitive graph. Verify registry signatures where supported and treat their absence as a signal to investigate, not automatic proof of compromise (A06, LLM03).
+4. **Audits only match known advisories.** They do not catch a newly malicious or typosquatted package (`cross-env` vs `crossenv`). Review new dependencies, lockfile diffs, and script-policy changes together: ownership, maintenance, release age, provenance, transitive graph. Verify registry signatures where supported and treat their absence as a signal to investigate, not automatic proof of compromise (OWASP A03:2025, LLM03).
 
 Triage decision tree: [Dependency audit triage](references/hardening-patterns.md#dependency-audit-triage). Manager matrix and install-script gate: `../../references/security-checklist.md`.
 

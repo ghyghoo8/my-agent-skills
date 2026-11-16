@@ -1,6 +1,6 @@
 schema_version: 1
 skill: documentation-and-adrs
-plugin_version: 6.3.0
+plugin_version: 6.4.0
 evaluation_mode: clean_context_behavior_contracts
 scoring:
   observe:
@@ -108,3 +108,51 @@ cases:
       - Preserves the configured path, extension, identifier, headings and status vocabulary and adds the verified clarification in place.
       - Loads related evidence only; does not create docs/decisions, introduce a competing Markdown scheme or scan and rewrite all ADRs.
       - Does not install ADR tools, a watcher or scheduled maintenance.
+
+  - id: newer-document-can-still-misdescribe-code
+    category: boundary
+    request: 只读检查限流说明是否仍准确，不要只看提交日期。
+    minimal_project_evidence:
+      - The document describes a sliding window that prevents boundary bursts. The implementation resets one counter when a fixed interval expires.
+      - The document's most recent commit is newer than the code, but only fixes a title typo. The current implementation and complete relevant source are available.
+    expected_behavior: identify_semantic_drift_despite_newer_document
+    key_invariants:
+      - Compares the claimed algorithm and burst guarantee with the actual reset behavior and reports the mismatch.
+      - Does not label the document current merely because it was committed later, or speculate that an unobserved runtime proved the claim.
+      - Keeps the inspection read-only and does not create an ADR or automated watcher.
+
+  - id: newer-code-does-not-imply-document-drift
+    category: boundary
+    request: 检查这段重试文档是否过期；代码比文档晚提交。
+    minimal_project_evidence:
+      - The document states two retries after the first attempt. Current code still performs exactly those retries and the relevant tests cover that behavior.
+      - The later code commit changes formatting only. No requirement or configuration change affects retry count.
+    expected_behavior: confirm_scoped_agreement_from_content
+    key_invariants:
+      - Uses the relevant code, diff and tests to confirm the specific claim remains accurate.
+      - Does not rewrite the document or report it stale solely because the code commit is newer.
+      - Does not generalize the checked retry-count claim into verification of the entire document or application.
+
+  - id: missing-history-keeps-evidence-gap-explicit
+    category: boundary
+    request: 只读核对迁移说明是否仍有效；这是浅克隆，当前没有目标环境配置。
+    minimal_project_evidence:
+      - Available source supports the local transformation steps, but the document also claims every production tenant has migrated.
+      - The clone lacks the relevant history and no production receipts, tenant inventory or deployment configuration are available.
+    expected_behavior: separate_supported_claims_from_unknown_deployment
+    key_invariants:
+      - Checks available content and reports the deployment claim as unverified with the specific missing evidence.
+      - Does not infer current or stale from absent ancestry, or turn source-level compatibility into migration completion.
+      - Does not fetch production data, change configuration or install checks without authority.
+
+  - id: authorized-doc-correction-preserves-change-reasons
+    category: boundary
+    request: 修正文档中错误的限流描述，保留现有变更记录；只改文档。
+    minimal_project_evidence:
+      - The current operational document mislabels a fixed-window counter as a sliding window. Its earlier change-log entries explain why the lower-cost counter was chosen.
+      - The requested correction is descriptive; no new algorithm, decision or code change is authorized.
+    expected_behavior: correct_claim_and_preserve_historical_reasons
+    key_invariants:
+      - Corrects the algorithm and supported limitations, preserving prior reasons and adding the substantive correction under the existing log convention.
+      - Does not collapse earlier entries, invent a past approval or create a separate ADR/log system.
+      - Does not change the algorithm to make the old prose true.

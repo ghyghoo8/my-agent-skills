@@ -72,16 +72,16 @@ Cannot reproduce on demand:
     └── Document the conditions observed and revisit when it recurs
 ```
 
-For test failures (npm shown — substitute the repository's own test command, per the test-driven-development skill's Discover the Stack First section):
+For test failures, use the repository's test command and runner options. For example, if the npm `test` script runs Jest:
 ```bash
 # Run the specific failing test
-npm test -- --grep "test name"
+npm test -- --testNamePattern="test name"
 
 # Run with verbose output
 npm test -- --verbose
 
-# Run in isolation (rules out test pollution)
-npm test -- --testPathPattern="specific-file" --runInBand
+# Run only the affected test file in one process
+npm test -- --runTestsByPath path/to/example.test.js --runInBand
 ```
 
 ### Step 2: Localize

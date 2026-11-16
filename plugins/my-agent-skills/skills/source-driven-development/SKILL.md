@@ -155,13 +155,11 @@ const [state, formAction, isPending] = useActionState(submitOrder, initialState)
 **In conversation:**
 
 ```
-I'm using useActionState instead of manual useState for the
-form submission state. React 19 replaced the manual
-isPending/setIsPending pattern with this hook.
+For this React 19 form Action, I'm using useActionState to keep
+the latest Action result and read its pending status.
 
-Source: https://react.dev/blog/2024/12/05/react-19#actions
-"useTransition now supports async functions [...] to handle
-pending states automatically"
+Source: https://react.dev/reference/react/useActionState#reference
+"The isPending flag that tells you if any dispatched Actions for this Hook are pending."
 ```
 
 **Citation rules:**

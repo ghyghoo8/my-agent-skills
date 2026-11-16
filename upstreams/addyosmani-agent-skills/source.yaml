@@ -9,7 +9,7 @@ license:
   spdx: MIT
   notice_file: plugins/my-agent-skills/THIRD_PARTY_NOTICES.md
 baseline_commit: 7cb7a20bb38b199728d456999c725a0488490ab6
-reviewed_through_commit: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
+reviewed_through_commit: 39b723ceebf81474d0557c1fecd01eddab585563
 
 import_policy:
   default: deny
@@ -25,17 +25,25 @@ mappings:
     allowlist_mode: exact-artifact-id
     default_last_applied_commit: f63ec56a3cc936408d792956ae583c3c96a825bd
     artifact_commit_overrides:
-      api-and-interface-design: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
+      api-and-interface-design: 39b723ceebf81474d0557c1fecd01eddab585563
+      browser-testing-with-devtools: 39b723ceebf81474d0557c1fecd01eddab585563
+      ci-cd-and-automation: 39b723ceebf81474d0557c1fecd01eddab585563
+      code-review-and-quality: 39b723ceebf81474d0557c1fecd01eddab585563
       context-engineering: dc27a9c2e13721158157632de61b4106c6c2a2a1
-      deprecation-and-migration: 1c760d643497e9da289300e5eb2f5aca861503f7
-      documentation-and-adrs: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
-      frontend-ui-engineering: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
+      debugging-and-error-recovery: 39b723ceebf81474d0557c1fecd01eddab585563
+      deprecation-and-migration: 39b723ceebf81474d0557c1fecd01eddab585563
+      documentation-and-adrs: 39b723ceebf81474d0557c1fecd01eddab585563
+      doubt-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
+      frontend-ui-engineering: 39b723ceebf81474d0557c1fecd01eddab585563
+      git-workflow-and-versioning: 39b723ceebf81474d0557c1fecd01eddab585563
       observability-and-instrumentation: dc27a9c2e13721158157632de61b4106c6c2a2a1
       performance-optimization: 1c760d643497e9da289300e5eb2f5aca861503f7
       planning-and-task-breakdown: 1c760d643497e9da289300e5eb2f5aca861503f7
-      security-and-hardening: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
-      shipping-and-launch: 1be8e34187e34647bb83adc3a1323b26ae6f6abe
-      spec-driven-development: dc27a9c2e13721158157632de61b4106c6c2a2a1
+      security-and-hardening: 39b723ceebf81474d0557c1fecd01eddab585563
+      shipping-and-launch: 39b723ceebf81474d0557c1fecd01eddab585563
+      source-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
+      spec-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
+      test-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
     allowlist:
       - api-and-interface-design
       - browser-testing-with-devtools
@@ -69,8 +77,11 @@ mappings:
     allowlist_mode: exact-artifact-id
     default_last_applied_commit: f63ec56a3cc936408d792956ae583c3c96a825bd
     artifact_commit_overrides:
+      accessibility-checklist.md: 39b723ceebf81474d0557c1fecd01eddab585563
       observability-checklist.md: dc27a9c2e13721158157632de61b4106c6c2a2a1
-      security-checklist.md: dc27a9c2e13721158157632de61b4106c6c2a2a1
+      performance-checklist.md: 39b723ceebf81474d0557c1fecd01eddab585563
+      security-checklist.md: 39b723ceebf81474d0557c1fecd01eddab585563
+      testing-patterns.md: 39b723ceebf81474d0557c1fecd01eddab585563
     allowlist:
       - accessibility-checklist.md
       - definition-of-done.md
@@ -81,6 +92,10 @@ mappings:
       - testing-patterns.md
 
 downstream_adaptations:
+  - Compare specific documentation claims with implementation and accepted contracts; use commit history only to locate possible drift, preserve historical reasons and uncertainty, and do not infer ADR edits or monitoring authority from a drift check.
+  - Evolve accepted specifications through the existing canonical record, including external issue systems when designated; record behavior, acceptance and boundary deltas, allow accepted in-iteration scope changes, keep deferred ideas inactive and distinguish approval from implementation or rollout evidence without mandatory new files, version schemes, external writes or cross-turn approval.
+  - Keep staged secret screening path-only with external diff/textconv disabled and explicit heuristic limits; quote CI input as data and verify deployment-target semantics separately, including rejecting options and subcommands. Preserve project-native tools and authority while fixing examples; record the complete range and independent checks in reviews/2026-11-16.md.
+  - Include material counterevidence in review and check callers, guards and tests before reporting a defect; retain zero-findings outcomes, scoped independent review and authorized isolated evidence for actual crash or rollback claims.
   - Keep ADR writing and iterative maintenance with the documentation owner; load lifecycle details only for affected ADR tasks, preserve local conventions and accepted history, distinguish corrections from substantive full or partial replacements, and keep acceptance evidence separate from implementation authority without a watcher or universal ADR gate.
   - Preserve source details, conditions, trade-offs and uncertainty during prose review; check affected examples only by inspection or authorized bounded execution, and keep documentation verification scoped to requested changes.
   - Retain application-specific SameSite and CSRF requirements, project-approved privacy paths and supported signature verification; missing signature evidence warrants investigation rather than a compromise verdict. Selectively accept example corrections without importing mandatory review mutations, cross-turn approval or a duplicate performance reference; record the complete range in reviews/2026-10-12.md.

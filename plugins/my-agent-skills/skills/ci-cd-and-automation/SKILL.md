@@ -184,7 +184,7 @@ Agent fixes → pushes → CI runs again
 **Key patterns:**
 
 ```
-Lint failure → Agent runs `npm run lint --fix` and commits
+Lint failure → If the project supports autofix, run `npm run lint -- --fix`; review the changes and commit only if authorized
 Type error  → Agent reads the error location and fixes the type
 Test failure → Agent follows debugging-and-error-recovery skill
 Build error → Agent checks config and dependencies
@@ -248,6 +248,10 @@ PR merged to main
 
 Every deployment should be reversible:
 
+This example accepts a deployment ID previously verified against the authorized
+project and rollback target. The format check rejects CLI options/subcommands;
+it does not establish target ownership or permission to deploy.
+
 ```yaml
 # Manual rollback workflow
 name: Rollback
@@ -255,7 +259,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to rollback to'
+        description: 'Verified deployment ID (dpl_...) to roll back to'
         required: true
 
 jobs:
@@ -263,9 +267,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Rollback deployment
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          # Deploy the specified previous version
-          npx vercel rollback ${{ inputs.version }}
+          # Pass the verified target as data, without interpolating it into the script.
+          if [[ ! "$VERSION" =~ ^dpl_[A-Za-z0-9]+$ ]]; then
+            printf '%s\n' 'Expected a verified deployment ID' >&2
+            exit 1
+          fi
+          npx vercel rollback "$VERSION"
 ```
 
 ## Environment Management
@@ -313,7 +324,7 @@ When the pipeline exceeds 10 minutes, apply these strategies in order of impact:
 ```
 Slow CI pipeline?
 ├── Cache dependencies
-│   └── Use actions/cache or setup-node cache option for node_modules
+│   └── Cache the package manager's download cache with setup-node or actions/cache; still install from the lockfile
 ├── Run jobs in parallel
 │   └── Split lint, typecheck, test, build into separate parallel jobs
 ├── Only run what changed

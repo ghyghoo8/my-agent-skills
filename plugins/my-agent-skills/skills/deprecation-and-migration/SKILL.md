@@ -140,10 +140,10 @@ Create an adapter that translates calls from the old interface to the new implem
 class LegacyTaskService implements OldTaskAPI {
   constructor(private newService: NewTaskService) {}
 
-  // Old method signature, delegates to new implementation
+  // This migration preserves old numeric IDs as canonical decimal strings.
   getTask(id: number): OldTask {
     const task = this.newService.findById(String(id));
-    return this.toOldFormat(task);
+    return { id, title: task.title, done: task.status === 'done' };
   }
 }
 ```
@@ -153,11 +153,12 @@ class LegacyTaskService implements OldTaskAPI {
 Use feature flags to switch consumers from old to new system one at a time:
 
 ```typescript
+// Both implementations satisfy TaskService.
 function getTaskService(userId: string): TaskService {
   if (featureFlags.isEnabled('new-task-service', { userId })) {
     return new NewTaskService();
   }
-  return new LegacyTaskService();
+  return new OldTaskService();
 }
 ```
 

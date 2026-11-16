@@ -213,11 +213,11 @@ This pattern catches wrong assumptions early and gives reviewers a clear map of 
 Before every commit:
 
 ```bash
-# 1. Check what you're about to commit
-git diff --staged
+# 1. Check the staged paths
+git diff --staged --name-status
 
-# 2. Ensure no secrets
-git diff --staged | grep -i "password\|secret\|api_key\|token"
+# 2. Find candidate paths for secret review without printing values
+git diff --staged --no-ext-diff --no-textconv -i -G'password|secret|api_key|token' --name-only
 
 # 3. Run tests
 npm test
@@ -228,6 +228,8 @@ npm run lint
 # 5. Run type checking
 npx tsc --noEmit
 ```
+
+Review staged changes without exposing suspected values. Use the project's redacting secret scanner where available. Follow the shared [staged-secret check](../../references/security-checklist.md#pre-commit-checks); the keyword screen only identifies candidate paths, and no matches do not establish that a change is free of secrets.
 
 Automate this with git hooks:
 

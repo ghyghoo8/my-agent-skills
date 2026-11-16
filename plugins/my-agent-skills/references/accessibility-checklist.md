@@ -31,7 +31,7 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
 - [ ] Tables have `<th>` headers with scope
 
 ### Visual
-- [ ] Text contrast ≥ 4.5:1 (normal text) or ≥ 3:1 (large text, 18px+)
+- [ ] Text contrast ≥ 4.5:1 for normal text or ≥ 3:1 for [large text](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) (at least 18pt / 24 CSS px, or 14pt when bold). Compare the actual ratio without rounding up.
 - [ ] UI components contrast ≥ 3:1 against background
 - [ ] Color is not the only way to convey information
 - [ ] Text resizable to 200% without breaking layout
@@ -71,7 +71,7 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
 
 ```html
 <!-- Explicit label association -->
-<label htmlFor="email">Email address</label>
+<label for="email">Email address</label>
 <input id="email" type="email" required />
 
 <!-- Implicit wrapping -->
@@ -103,9 +103,10 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
   ...
 </dialog>
 
-<!-- Loading states -->
-<div aria-busy="true" aria-label="Loading tasks">
-  <Spinner />
+<!-- Loading states: update the mounted status outside the busy region -->
+<p role="status">Loading tasks…</p>
+<div aria-busy="true">
+  <span class="spinner" aria-hidden="true"></span>
 </div>
 ```
 
@@ -115,17 +116,19 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
 <ul role="list" aria-label="Tasks">
   <li>
     <input type="checkbox" id="task-1" aria-label="Complete: Buy groceries" />
-    <label htmlFor="task-1">Buy groceries</label>
+    <label for="task-1">Buy groceries</label>
   </li>
 </ul>
 ```
 
 ## Testing Tools
 
+Use the project's existing tools. For example, run one of these CLIs if it is already available and authorized:
+
 ```bash
 # Automated audit
-npx axe-core          # Programmatic accessibility testing
-npx pa11y             # CLI accessibility checker
+axe http://localhost:3000    # CLI from @axe-core/cli
+pa11y http://localhost:3000
 
 # In browser
 # Chrome DevTools → Lighthouse → Accessibility

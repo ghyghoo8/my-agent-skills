@@ -211,13 +211,13 @@ test('user can create and complete a task', async ({ page }) => {
   await page.getByRole('textbox', { name: /title/i }).fill('Buy groceries');
   await page.getByRole('button', { name: /create/i }).click();
 
-  // Verify task appears
-  const task = page.getByRole('listitem', { name: /buy groceries/i });
+  // Match the list item by its visible text.
+  const task = page.getByRole('listitem').filter({ hasText: 'Buy groceries' });
   await expect(task).toBeVisible();
 
   // Complete the task
-  await task.getByRole('checkbox', { name: /complete buy groceries/i }).check();
-  await expect(task).toHaveCSS('text-decoration-line', 'line-through');
+  await task.getByRole('checkbox', { name: 'Complete: Buy groceries' }).check();
+  await expect(task.getByText('Buy groceries', { exact: true })).toHaveCSS('text-decoration-line', 'line-through');
 });
 ```
 

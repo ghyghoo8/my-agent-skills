@@ -38,6 +38,11 @@ extends the existing documentation owner with acceptance evidence, scoped mainte
 and full or partial replacement. Its background links cite the original ADR design
 and MADR; they are format references, not another imported Skill or source owner.
 
+The [2026-11-16 sync review](upstreams/addyosmani-agent-skills/reviews/2026-11-16.md)
+records selected correctness fixes and downstream adaptations for semantic
+documentation drift and scoped specification evolution. Existing source ownership,
+allowlists, MIT attribution and the skills-only boundary remain unchanged.
+
 Not imported as product surface: upstream history, identity/version manifests, Claude/Gemini/OpenCode packaging, slash commands, personas, hooks, CI, runtime helpers, repository documentation, or upstream eval infrastructure.
 
 Traceability comes from the stable source ID, exact commit state, retained MIT notices, descriptor mapping, and reviewable downstream sync commits. Inherited text is not represented as original downstream authorship.

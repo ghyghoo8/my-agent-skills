@@ -1,6 +1,6 @@
 ---
 name: documentation-and-adrs
-description: Writes and maintains project documentation and ADRs. Use to draft or record significant decisions, revise or supersede existing ADRs, document changed public APIs or shipped behavior, or preserve context needed to understand the codebase.
+description: Maintains project documentation and ADRs. Use to draft or revise significant decision records, document changed APIs or behavior, preserve needed context, or check specific docs for drift against code and accepted contracts.
 ---
 
 # Documentation and ADRs
@@ -14,6 +14,7 @@ Document decisions, not just code. The most valuable documentation captures the 
 - Making a significant architectural decision
 - Choosing between competing approaches
 - Drafting, reviewing, correcting or superseding an ADR
+- Checking whether specific documentation still matches the code or accepted contract
 - Adding or changing a public API
 - Shipping a feature that changes user-facing behavior
 - Onboarding new team members (or agents) to the project
@@ -59,8 +60,9 @@ Comment the *why*, not the *what*:
 counter += 1;
 
 // GOOD: Explains non-obvious intent
-// Rate limit uses a sliding window — reset counter at window boundary,
-// not on a fixed schedule, to prevent burst attacks at window edges
+// This fixed window starts on the first request after the previous one expires.
+// A client can spend the full limit just before a reset and again just after;
+// this counter reset alone does not prevent boundary bursts.
 if (now - windowStart > WINDOW_SIZE_MS) {
   counter = 0;
   windowStart = now;
@@ -245,6 +247,26 @@ adding stronger guarantees. Check affected examples by inspection or an authoriz
 bounded check; a documentation request does not authorize destructive commands or
 unrelated execution.
 
+## Documentation Drift
+
+For a requested drift check or an affected document, identify what its claims
+describe: current implementation, an accepted requirement, or a historical decision.
+Compare those claims with the relevant code, tests, configuration and decision
+evidence. A difference from code may be an implementation defect, not permission
+to rewrite the requirement. State the concrete mismatch and what remains unknown.
+
+Use Git history to locate likely changes, not to decide truth from commit order.
+Changing code and docs together does not prove agreement; a newer doc may only
+contain a typo fix, and newer code may preserve the documented behavior. Missing,
+shallow or divergent history is a limitation, not evidence that the doc is current
+or stale. Inspect content where available; report inconclusive claims explicitly.
+
+Correct only authorized documentation. If the affected document keeps a change or
+decision log, preserve its historical reasons and record substantive changes with
+their date and basis using the existing convention. Do not erase that history
+while polishing prose or create a new log for every edit. A drift check does not
+authorize ADR revisions, code repairs, a watcher or new CI infrastructure.
+
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -270,6 +292,7 @@ unrelated execution.
 After documenting:
 
 - [ ] Changed documentation preserves verified facts, decision scope, trade-offs and uncertainty
+- [ ] Any drift conclusion compares relevant content and evidence, with inconclusive claims and historical reasons preserved
 - [ ] Affected ADRs follow existing conventions; their status has appropriate evidence and replacement links preserve any still-active scope
 - [ ] Requested README, API, inline or project-rule updates are accurate and linked to their existing owners
 - [ ] References resolve and the requested scope is complete, without unrelated documentation or code cleanup

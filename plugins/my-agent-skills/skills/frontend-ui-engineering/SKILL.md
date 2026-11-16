@@ -64,7 +64,7 @@ src/components/
 export function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
   return (
     <li className="flex items-center gap-3 p-3">
-      <Checkbox checked={task.done} onChange={() => onToggle(task.id)} />
+      <Checkbox checked={task.done} aria-label={`Complete: ${task.title}`} onChange={() => onToggle(task.id)} />
       <span className={task.done ? 'line-through text-muted' : ''}>{task.title}</span>
       <Button variant="ghost" size="sm" onClick={() => onDelete(task.id)}>
         <TrashIcon />
@@ -79,20 +79,22 @@ export function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
 ```tsx
 // Container: handles data
 export function TaskListContainer() {
-  const { tasks, isLoading, error, refetch } = useTasks();
+  const { tasks, isLoading, error, refetch, toggleTask, deleteTask } = useTasks();
 
   if (isLoading) return <TaskListSkeleton />;
   if (error) return <ErrorState message="Failed to load tasks" retry={refetch} />;
   if (tasks.length === 0) return <EmptyState message="No tasks yet" />;
 
-  return <TaskList tasks={tasks} />;
+  return <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} />;
 }
 
 // Presentation: handles rendering
-export function TaskList({ tasks }: { tasks: Task[] }) {
+type TaskListProps = { tasks: Task[] } & Pick<TaskItemProps, 'onToggle' | 'onDelete'>;
+
+export function TaskList({ tasks, onToggle, onDelete }: TaskListProps) {
   return (
     <ul role="list" className="divide-y">
-      {tasks.map(task => <TaskItem key={task.id} task={task} />)}
+      {tasks.map(task => <TaskItem key={task.id} task={task} onToggle={onToggle} onDelete={onDelete} />)}
     </ul>
   );
 }
@@ -179,6 +181,8 @@ Don't skip heading levels. Don't use heading styles for non-heading content.
 
 Every component must meet these standards:
 
+For custom widgets such as menus, dialogs, tabs, listboxes, and comboboxes, use the applicable [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/) to guide semantics, keyboard interaction, and focus. Prefer native controls when they meet the need.
+
 ### Keyboard Navigation
 
 ```tsx
@@ -236,7 +240,7 @@ function Dialog({ isOpen, onClose }: DialogProps) {
 
 ```tsx
 // Don't show blank screens
-function TaskList({ tasks }: { tasks: Task[] }) {
+function TaskList({ tasks, onCreateTask }: { tasks: Task[]; onCreateTask: () => void }) {
   if (tasks.length === 0) {
     return (
       <div role="status" className="text-center py-12">
@@ -270,15 +274,20 @@ Test at these breakpoints: 320px, 768px, 1024px, 1440px.
 
 ## Loading and Transitions
 
+Provide readable loading text. If a loading transition needs an announcement, update a mounted status region outside the busy content.
+
 ```tsx
 // Skeleton loading (not spinners for content)
 function TaskListSkeleton() {
   return (
-    <div className="space-y-3" aria-busy="true" aria-label="Loading tasks">
-      {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="h-12 bg-muted animate-pulse rounded" />
-      ))}
-    </div>
+    <>
+      <p>Loading tasks…</p>
+      <div className="space-y-3" aria-busy="true">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} aria-hidden="true" className="h-12 bg-muted animate-pulse rounded" />
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -330,7 +339,7 @@ For detailed accessibility requirements and testing tools, see `../../references
 
 ## Verification
 
-After building UI:
+Run the project's existing test, type-check, or lint commands as applicable, plus required checks. If tooling for a check is unavailable, inspect what you can and report the gap before considering any tooling change.
 
 - [ ] Component renders without console errors
 - [ ] All interactive elements are keyboard accessible (Tab through the page)

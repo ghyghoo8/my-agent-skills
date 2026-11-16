@@ -30,9 +30,19 @@ Before reaching for controls, spend five minutes thinking like an attacker:
 
 ## Pre-Commit Checks
 
-- [ ] No secrets in code (`git diff --cached | grep -i "password\|secret\|api_key\|token"`)
+- [ ] Check staged changes for secrets through the project's existing check; keep values out of logs and tool output
 - [ ] `.gitignore` covers: `.env`, `.env.local`, `*.pem`, `*.key`
 - [ ] `.env.example` uses placeholder values (not real secrets)
+
+If a keyword screen is useful, list only candidate paths; review the flagged
+files without printing the matching lines:
+
+```bash
+git diff --cached --no-ext-diff --no-textconv -i -G'password|secret|api_key|token' --name-only
+```
+
+This can match ordinary identifiers and removed lines, and it can miss secrets.
+An empty result does not establish that the staged changes contain no secrets.
 
 ## Authentication
 
@@ -224,18 +234,21 @@ res.status(500).json({
 
 ## OWASP Top 10 Quick Reference
 
+Use the year with category IDs because the numbering changed across editions.
+This table follows the [OWASP Top 10:2025](https://owasp.org/Top10/2025/).
+
 | # | Vulnerability | Prevention |
 |---|---|---|
-| 1 | Broken Access Control | Auth checks on every endpoint, ownership verification |
-| 2 | Cryptographic Failures | HTTPS, strong hashing, no secrets in code |
-| 3 | Injection | Parameterized queries, input validation |
-| 4 | Insecure Design | Threat modeling, spec-driven development |
-| 5 | Security Misconfiguration | Security headers, minimal permissions, audit deps |
-| 6 | Vulnerable Components | The ecosystem's dependency audit (`npm audit`, `pip-audit`, ...), keep deps updated, minimal deps |
-| 7 | Auth Failures | Strong passwords, rate limiting, session management |
-| 8 | Data Integrity Failures | Verify updates/dependencies, signed artifacts |
-| 9 | Logging Failures | Log security events, don't log secrets |
-| 10 | SSRF | Validate/allowlist URLs, restrict outbound requests |
+| A01:2025 | Broken Access Control | Verify access to the specific resource; for SSRF, allowlist server-side fetch targets and restrict outbound requests |
+| A02:2025 | Security Misconfiguration | Secure defaults, security headers, minimal permissions |
+| A03:2025 | Software Supply Chain Failures | Review dependencies and install scripts, audit the committed lockfile, verify provenance where supported |
+| A04:2025 | Cryptographic Failures | HTTPS, strong hashing, protected keys |
+| A05:2025 | Injection | Parameterized queries, input validation, context-aware output encoding |
+| A06:2025 | Insecure Design | Threat modeling, abuse cases, secure design constraints |
+| A07:2025 | Authentication Failures | Strong authentication, rate limiting, session management |
+| A08:2025 | Software or Data Integrity Failures | Verify artifacts and updates; avoid unsafe deserialization of untrusted data |
+| A09:2025 | Security Logging and Alerting Failures | Log and alert on security events without exposing secrets |
+| A10:2025 | Mishandling of Exceptional Conditions | Fail closed at trust boundaries; handle errors and return safe responses |
 
 ## OWASP Top 10 for LLMs Quick Reference
 

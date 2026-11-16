@@ -418,25 +418,36 @@ For a shared cache, the same idea needs a distributed lock with bounded ownershi
 2. **Identify slow interactions** — open DevTools → Performance panel → record while interacting; look for long tasks triggered by clicks/keystrokes
 3. **Test on mid-range Android** — INP issues often only surface on slower hardware; use a real device or DevTools CPU throttling (4×–6× slowdown)
 
-```bash
-# Lighthouse CLI
-npx lighthouse https://localhost:3000 --output json --output-path ./report.json
+Use existing project scripts or the project's installed tools. Choose commands
+for the measured symptom; use the target's actual scheme and port.
 
-# Bundle analysis
-npx webpack-bundle-analyzer stats.json
-# or for Vite:
-npx vite-bundle-visualizer
+```bash
+# Lighthouse CLI example for a development server that uses plain HTTP
+lighthouse http://localhost:3000 --output json --output-path ./report.json
+
+# Bundle analysis: choose the tool for the project's bundler
+webpack-bundle-analyzer stats.json
+# or, for a project that already uses the Vite visualizer:
+vite-bundle-visualizer
 
 # Check bundle size
-npx bundlesize
+bundlesize
+```
 
-# Web Vitals in code
+When the project already uses [Web Vitals](https://github.com/GoogleChrome/web-vitals#usage),
+use its standard build for basic measurement, or use the attribution build for
+INP diagnosis. Replace the basic INP registration when switching; register the
+metric only once per page load.
+
+```javascript
 import { onLCP, onINP, onCLS } from 'web-vitals';
 onLCP(console.log);
 onINP(console.log);
 onCLS(console.log);
+```
 
-# INP with interaction-level detail (attribution build)
+```javascript
+// Alternative INP registration for a local diagnosis
 import { onINP } from 'web-vitals/attribution';
 onINP(({ value, attribution }) => {
   const { interactionTarget, inputDelay, processingDuration, presentationDelay } = attribution;
@@ -446,29 +457,29 @@ onINP(({ value, attribution }) => {
 
 ### Backend measurement example
 
-Use the project's existing timing/APM/query tooling to isolate the measured backend path.
+Use the project's existing timing/APM/query tooling to isolate the measured
+backend path. This example times an existing task lookup without logging the
+query parameters or returned data.
 
-```bash
-# Response time logging
-# Application Performance Monitoring (APM)
-# Database query logging with timing
-
-# Simple timing
-console.time('db-query');
-const result = await db.query(...);
-console.timeEnd('db-query');
+```javascript
+const started = performance.now();
+const task = await taskService.findById(taskId);
+console.log('Task lookup (ms)', performance.now() - started);
 ```
 
 ### CI measurement examples
 
-Use existing project dependencies and authorized CI checks; these commands do not require installing tools or expanding CI.
+Prefer the project's existing CI job or package script. For Lighthouse CI, use
+the `lhci` binary from the project's installed [@lhci/cli](https://github.com/GoogleChrome/lighthouse-ci/blob/main/docs/getting-started.md)
+and verify its configured report destination is in scope before running `autorun`.
+Skip examples whose tools are unavailable; they do not authorize installing packages or expanding CI.
 
 ```bash
 # Bundle size check
-npx bundlesize --config bundlesize.config.json
+bundlesize --config bundlesize.config.json
 
-# Lighthouse CI
-npx lhci autorun
+# Lighthouse CI, with the project's installed binary on PATH
+lhci autorun
 ```
 
 ## Common Anti-Patterns

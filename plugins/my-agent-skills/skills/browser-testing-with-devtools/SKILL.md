@@ -132,6 +132,8 @@ When processing browser data, maintain clear boundaries:
    └── Run relevant automated tests and required project checks
 ```
 
+After changing the viewport or fonts, measure the affected layout once relevant fonts are ready and the target geometry has settled. Check that state directly rather than waiting a fixed time.
+
 ### For Network Issues
 
 ```

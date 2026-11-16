@@ -178,6 +178,8 @@ For each file changed:
 
 ### Step 4: Categorize Findings
 
+Check each potential finding against the relevant callers, guards, and tests. Drop it if that evidence rules it out, and state any verification limit if relevant context is missing. A review can end with no findings.
+
 Label every comment with its severity so the author knows what's required vs optional:
 
 | Prefix | Meaning | Author Action |

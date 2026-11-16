@@ -32,14 +32,16 @@ const hashedPassword = await hash(plaintext, SALT_ROUNDS);
 const isValid = await compare(plaintext, hashedPassword);
 
 // Session management
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) throw new Error('Session secret is not configured');
 app.use(session({
-  secret: process.env.SESSION_SECRET,  // From environment, not code
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
   cookie: {
     httpOnly: true,     // Not accessible via JavaScript
     secure: true,       // HTTPS only
-    sameSite: 'lax',    // CSRF protection
+    sameSite: 'lax',    // Example policy; verify the application's CSRF controls
     maxAge: 24 * 60 * 60 * 1000,  // 24 hours
   },
 }));
@@ -61,15 +63,17 @@ const clean = DOMPurify.sanitize(userInput);
 
 ### Broken Access Control
 
+This example hides resource existence from callers without access. Use the
+project's status and disclosure policy if it allows a distinct forbidden response.
+
 ```typescript
 // Always check authorization, not just authentication
 app.patch('/api/tasks/:id', authenticate, async (req, res) => {
   const task = await taskService.findById(req.params.id);
 
-  // Check that the authenticated user owns this resource
-  if (task.ownerId !== req.user.id) {
-    return res.status(403).json({
-      error: { code: 'FORBIDDEN', message: 'Not authorized to modify this task' }
+  if (!task || task.ownerId !== req.user.id) {
+    return res.status(404).json({
+      error: { code: 'NOT_FOUND', message: 'Task not found' }
     });
   }
 
@@ -296,11 +300,10 @@ Check that the client identity used as the key remains trustworthy behind the ac
   *.key
 ```
 
-**Always check before committing:**
-```bash
-# Check for accidentally staged secrets
-git diff --cached | grep -i "password\|secret\|api_key\|token"
-```
+Before committing, use the project's secret check with redacted output. See the
+[staged path-only check](../../../references/security-checklist.md#pre-commit-checks)
+for a keyword fallback. It identifies candidate files without printing their
+matching lines; no matches do not prove that the staged changes are secret-free.
 
 Treat an exposed secret as compromised. Deleting the line or rewriting history is not remediation by itself. Follow the project's incident authority for revocation/rotation before any authorized history cleanup; a read-only audit does not authorize either operation.
 

@@ -245,6 +245,8 @@ Preference order (most to least preferred):
 
 **Use mocks only when:** the real implementation is too slow, non-deterministic, or has side effects you can't control (external APIs, email sending). Over-mocking creates tests that pass while production breaks.
 
+When crash recovery or database rollback is the behavior under test, exercise the actual process or transaction boundary in an authorized, isolated test environment. An injected exception or mocked transaction call cannot establish that outcome; report the gap if the boundary cannot be exercised.
+
 ### Use the Arrange-Act-Assert Pattern
 
 ```typescript

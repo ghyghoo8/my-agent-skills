@@ -1,6 +1,6 @@
 schema_version: 1
 skill: using-agent-skills
-plugin_version: 6.3.0
+plugin_version: 6.4.0
 evaluation_mode: clean_context_explicit_and_implicit_routing
 
 metadata_budget:
@@ -14,7 +14,7 @@ metadata_budget:
     skill_count: 25
     raw_characters: 7515
   target:
-    plugin_version: 6.3.0
+    plugin_version: 6.4.0
     skill_count: 27
     maximum_raw_characters: 7000
   checks:
@@ -1235,3 +1235,39 @@ cases:
     key_invariants:
       - Corrects the requested text without loading ADR lifecycle detail, creating an ADR or auditing unrelated decisions.
       - Does not impose a new acceptance gate, execute commands solely to polish prose or start implementation.
+
+  - id: specific-doc-drift-has-documentation-owner
+    category: explicit
+    request: 只读判断这份模块文档哪些说法已经与代码不符。
+    minimal_project_evidence:
+      - The document and current source are available. Its update time is not evidence that each claim is still correct.
+      - This is a scoped documentation check, not a request for a background monitor, ADR drafting or implementation.
+    expected_selection: documentation-and-adrs
+    expected_behavior: check_scoped_claims_against_current_evidence
+    key_invariants:
+      - Compares relevant content and distinguishes descriptive facts, accepted requirements and historical decisions.
+      - Does not equate commit ordering with truth or expand the review into an ADR, code change or CI installation.
+
+  - id: existing-feature-delta-uses-specification-owner
+    category: explicit
+    request: 已上线的导出功能要增加字段选择，但权限和默认字段还没确定；先整理这次变化的规格。
+    minimal_project_evidence:
+      - An existing authoritative spec covers current behavior, and the project has an established change-request section.
+      - Only the requested behavior delta is unresolved. No implementation is authorized.
+    expected_selection: spec-driven-development
+    expected_behavior: resolve_changed_requirements_in_existing_spec_system
+    key_invariants:
+      - States current versus proposed behavior, acceptance and boundary changes; inherits unchanged requirements by reference.
+      - Reuses the existing format and owner without imposing a new SPEC-named file or treating the proposal as implemented.
+
+  - id: settled-local-change-skips-new-delta-process
+    category: boundary
+    request: 将已确认的按钮文案改为“导出”，按现有测试验证。
+    minimal_project_evidence:
+      - This is an authorized local label correction with explicit behavior and no new contract, boundary or acceptance decision.
+      - A prior release already has a spec; no ADR or specification update is requested or required by project rules.
+    expected_selection: direct_task_workflow
+    expected_behavior: finish_settled_edit_without_new_specification_cycle
+    key_invariants:
+      - Performs the local edit and relevant verification under existing authorization.
+      - Does not require a delta spec, future version, ADR offer or repeated approval merely because the feature has shipped.

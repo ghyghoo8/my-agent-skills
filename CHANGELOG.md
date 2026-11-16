@@ -2,6 +2,19 @@
 
 All notable downstream changes are recorded here.
 
+## [6.4.0] - 2026-11-16
+
+### Added
+
+- Check specific documentation claims against code, tests, configuration and accepted contracts; use Git chronology only to locate possible drift. Preserve historical reasons and report unverified claims without creating a monitoring or ADR workflow.
+- Evolve existing specifications through the project's current change format: record behavior, acceptance and boundary deltas, keep deferred ideas outside active scope, reuse accepted scope changes and distinguish approval from implementation or rollout evidence.
+- Add scoped behavior and discovery cases for documentation drift, specification evolution, review counterevidence, browser measurement, crash/rollback evidence and secret/CI input handling.
+
+### Fixed
+
+- Selectively sync registered upstream example corrections for CI inputs, staged-secret output, API errors, frontend callbacks and accessibility, test locators, migration adapters, React examples and performance measurement. Align security category references with OWASP 2025.
+- Preserve project-native tools, focused verification, existing authority and progressive reference loading. Keep broad upstream descriptions, duplicate references, runtime scripts and mandatory process expansion out of the plugin.
+
 ## [6.3.0] - 2026-10-12
 
 ### Added
