@@ -149,25 +149,27 @@ refactor/<short-description>  → refactor/auth-module
 For parallel AI agent work, use git worktrees to run multiple branches simultaneously:
 
 ```bash
-# Create a worktree for a feature branch
-git worktree add ../project-feature-a feature/task-creation
+# Create a new branch from HEAD
+git worktree add -b feature/task-creation ../project-feature-a
+
+# Use an existing branch that is free in other worktrees
 git worktree add ../project-feature-b feature/user-settings
 
 # Each worktree is a separate directory with its own branch
-# Agents can work in parallel without interfering
+# Coordinate shared resources and integration separately
 ls ../
   project/              ← main branch
   project-feature-a/    ← task-creation branch
   project-feature-b/    ← user-settings branch
 
-# When done, merge and clean up
+# After authorized integration, remove only a verified clean, unused worktree
 git worktree remove ../project-feature-a
 ```
 
 Benefits:
 - Multiple agents can work on different features simultaneously
 - No branch switching needed (each directory has its own branch)
-- If one experiment fails, delete the worktree — nothing is lost
+- Preserve unfinished work before cleanup
 - Changes are isolated until explicitly merged
 
 ## The Save Point Pattern

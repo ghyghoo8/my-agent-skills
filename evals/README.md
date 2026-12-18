@@ -1,5 +1,7 @@
 # Evals
 
+[6.4.1 selective sync](../upstreams/addyosmani-agent-skills/reviews/2026-12-18.md) covers review evidence, deployment credentials, worktrees, pointer targets and SSRF.
+
 [6.4.0 selective sync](../upstreams/addyosmani-agent-skills/reviews/2026-11-16.md) records semantic documentation drift, scoped specification evolution, example corrections, artifact decisions and validation. Nineteen new cases extend existing suites; prior case objects remain unchanged.
 
 [6.3.0 ADR lifecycle and selective sync](documentation-and-adrs/iteration-6.3.0.md) records the read-only analysis, accepted local iteration, ADR maintenance contracts, targeted independent fixture runs, source classification and static checks. Contract coverage and sampled behavior remain separate from installed-plugin or full-suite evaluation.
@@ -35,8 +37,8 @@ The repository keeps structured, wording-independent cases for the public behavi
 - `documentation-and-adrs/cases.yaml`: 12 cases for canonical proposals, acceptance evidence, corrections, full/partial replacements, existing conventions and semantic drift with preserved history and uncertainty.
 - `planning-and-task-breakdown/cases.yaml`: 65 cases for milestone document prerequisites, executable queues, planning scope, five core responsibilities, exact admitted milestone model pairs, integration and acceptance evidence; current-task execution choices, whole-scope admission, manual assessment/preparation, Goal lifecycle, independent module parallelism, and stopping active stale writers before reassignment.
 - `performance-optimization/cases.yaml`: 7 cases for measurement-first database, pool, cache, telemetry scope and symptom-specific reference reading.
-- `workflow-proportionality/cases.yaml`: 56 cases covering the prior reuse, evidence, convention, authority and verification boundaries, plus specification deltas, external canonical records, counterevidence, real crash/rollback claims, stable layout measurements and CI input handling.
-- `security-and-hardening/cases.yaml`: 8 cases for shared and single-process rate-limit requirements, focused reference loading, authorized derived-path cleanup, application-specific cookie/CSRF controls, missing-signature evidence and redacted staged-secret screening.
+- `workflow-proportionality/cases.yaml`: 61 cases covering the prior reuse, evidence, convention, authority and verification boundaries, plus specification deltas, external canonical records, counterevidence, real crash/rollback claims, stable layout measurements and CI input handling.
+- `security-and-hardening/cases.yaml`: 9 cases for shared and single-process rate-limit requirements, focused reference loading, authorized derived-path cleanup, application-specific cookie/CSRF controls, missing-signature evidence and redacted staged-secret screening.
 
 Version 5.1.0 adds nine cases across security and workflow proportionality while preserving the 25 existing case objects in those suites. Discovery cases and all 27 Skill descriptions remain unchanged. The sync report separates selected simulated next actions from static contract coverage and isolated example execution.
 

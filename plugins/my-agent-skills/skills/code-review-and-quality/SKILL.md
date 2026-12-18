@@ -178,6 +178,10 @@ For each file changed:
 
 ### Step 4: Categorize Findings
 
+Before attributing a test or probe to a PR, compare the checkout's HEAD and working state with the requested revision. Name the tested revision and any local differences. If they differ, use an available matching isolated checkout or qualify the evidence. For a requested working-tree review, local edits are the target. Never discard edits to make a checkout clean.
+
+For sensitive findings, report the rule and path with line number (base for removals, head for additions). Keep raw matches and secrets out of logs and findings.
+
 Check each potential finding against the relevant callers, guards, and tests. Drop it if that evidence rules it out, and state any verification limit if relevant context is missing. A review can end with no findings.
 
 Label every comment with its severity so the author knows what's required vs optional:

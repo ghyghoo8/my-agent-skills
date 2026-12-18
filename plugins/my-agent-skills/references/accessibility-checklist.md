@@ -1,6 +1,6 @@
 # Accessibility Checklist
 
-Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engineering` skill.
+Selected WCAG checks. Apply the project’s required version and level. Use alongside the `frontend-ui-engineering` skill.
 
 ## Table of Contents
 
@@ -49,7 +49,7 @@ Quick reference for WCAG 2.1 AA compliance. Use alongside the `frontend-ui-engin
 - [ ] Language declared (`<html lang="en">`)
 - [ ] Page has a descriptive `<title>`
 - [ ] Links distinguish from surrounding text (not by color alone)
-- [ ] Touch targets ≥ 44x44px on mobile
+- [ ] For WCAG 2.2 AA, check pointer targets against [SC 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) (24 × 24 CSS px minimum, subject to spacing and other exceptions). The enhanced 44 × 44 CSS px criterion is AAA (SC 2.5.5). Preserve stricter project requirements.
 - [ ] Meaningful empty states (not blank screens)
 
 ## Common HTML Patterns

@@ -127,33 +127,28 @@ if (!API_KEY) throw new Error('STRIPE_API_KEY not configured');
 Any time the server fetches a URL the user influenced — webhooks, "import from URL", image proxies, link previews — an attacker can aim it at internal services (cloud metadata, `localhost`, private IPs).
 
 ```typescript
-// BAD: fetch whatever the user gives you
-await fetch(req.body.webhookUrl);
-
-// GOOD: allowlist scheme + host, reject if ANY resolved IP is private, forbid redirects
+// PARTIAL: URL and DNS prevalidation only. No connection is made.
 import { lookup } from 'node:dns/promises';
 import ipaddr from 'ipaddr.js';
 
 const ALLOWED_HOSTS = new Set(['hooks.example.com']);
 
-async function assertSafeUrl(raw: string): Promise<URL> {
+async function prevalidateUrl(raw: string): Promise<URL> {
   const url = new URL(raw);
   if (url.protocol !== 'https:') throw new Error('https only');
   if (!ALLOWED_HOSTS.has(url.hostname)) throw new Error('host not allowed');
   // Resolve ALL records; a single private/reserved address fails the check.
   const addrs = await lookup(url.hostname, { all: true });
-  if (addrs.some((a) => ipaddr.parse(a.address).range() !== 'unicast')) {
+  if (!addrs.length || addrs.some((a) => ipaddr.parse(a.address).range() !== 'unicast')) {
     throw new Error('private/reserved IP');
   }
   return url;
 }
-
-await fetch(await assertSafeUrl(req.body.webhookUrl), { redirect: 'error' });
 ```
 
 The `range() !== 'unicast'` check covers loopback, link-local `169.254.169.254` (cloud metadata, the #1 SSRF target), private, and unique-local ranges across IPv4 and IPv6.
 
-**Caveat — this still has a TOCTOU gap.** `fetch` resolves DNS again after the check, so an attacker using a short-TTL record can rebind to an internal IP between validation and connection. For high-risk surfaces, resolve once and connect to the pinned IP, or put a filtering agent in front (`request-filtering-agent` / `ssrf-req-filter`).
+**Do not pass this URL directly to fetch.** A second DNS lookup can return a different address. Use a transport that connects only to validated addresses or filters the destination at each connection, including retries and fallbacks. Preserve the original hostname for Host, TLS SNI and certificate checks. Disable redirects. Without these guarantees, stop before sending the request.
 
 ## Input Validation Patterns
 

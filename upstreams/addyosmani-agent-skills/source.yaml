@@ -9,7 +9,7 @@ license:
   spdx: MIT
   notice_file: plugins/my-agent-skills/THIRD_PARTY_NOTICES.md
 baseline_commit: 7cb7a20bb38b199728d456999c725a0488490ab6
-reviewed_through_commit: 39b723ceebf81474d0557c1fecd01eddab585563
+reviewed_through_commit: 57d90c8b288b6d87787e6451f24af6e095ef4488
 
 import_policy:
   default: deny
@@ -27,19 +27,19 @@ mappings:
     artifact_commit_overrides:
       api-and-interface-design: 39b723ceebf81474d0557c1fecd01eddab585563
       browser-testing-with-devtools: 39b723ceebf81474d0557c1fecd01eddab585563
-      ci-cd-and-automation: 39b723ceebf81474d0557c1fecd01eddab585563
-      code-review-and-quality: 39b723ceebf81474d0557c1fecd01eddab585563
+      ci-cd-and-automation: 57d90c8b288b6d87787e6451f24af6e095ef4488
+      code-review-and-quality: 57d90c8b288b6d87787e6451f24af6e095ef4488
       context-engineering: dc27a9c2e13721158157632de61b4106c6c2a2a1
       debugging-and-error-recovery: 39b723ceebf81474d0557c1fecd01eddab585563
       deprecation-and-migration: 39b723ceebf81474d0557c1fecd01eddab585563
       documentation-and-adrs: 39b723ceebf81474d0557c1fecd01eddab585563
       doubt-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
       frontend-ui-engineering: 39b723ceebf81474d0557c1fecd01eddab585563
-      git-workflow-and-versioning: 39b723ceebf81474d0557c1fecd01eddab585563
+      git-workflow-and-versioning: 57d90c8b288b6d87787e6451f24af6e095ef4488
       observability-and-instrumentation: dc27a9c2e13721158157632de61b4106c6c2a2a1
       performance-optimization: 1c760d643497e9da289300e5eb2f5aca861503f7
       planning-and-task-breakdown: 1c760d643497e9da289300e5eb2f5aca861503f7
-      security-and-hardening: 39b723ceebf81474d0557c1fecd01eddab585563
+      security-and-hardening: 57d90c8b288b6d87787e6451f24af6e095ef4488
       shipping-and-launch: 39b723ceebf81474d0557c1fecd01eddab585563
       source-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
       spec-driven-development: 39b723ceebf81474d0557c1fecd01eddab585563
@@ -77,7 +77,7 @@ mappings:
     allowlist_mode: exact-artifact-id
     default_last_applied_commit: f63ec56a3cc936408d792956ae583c3c96a825bd
     artifact_commit_overrides:
-      accessibility-checklist.md: 39b723ceebf81474d0557c1fecd01eddab585563
+      accessibility-checklist.md: 57d90c8b288b6d87787e6451f24af6e095ef4488
       observability-checklist.md: dc27a9c2e13721158157632de61b4106c6c2a2a1
       performance-checklist.md: 39b723ceebf81474d0557c1fecd01eddab585563
       security-checklist.md: 39b723ceebf81474d0557c1fecd01eddab585563
@@ -92,6 +92,7 @@ mappings:
       - testing-patterns.md
 
 downstream_adaptations:
+  - Bind review evidence to the requested revision or working edits, redact sensitive lines, distinguish new and existing worktree branches, keep deployment credentials in protected step environments, require connection-time SSRF controls and apply pointer target rules by WCAG level. Keep shared references centralized and exclude the standalone audit helper and CLI guide as recorded in reviews/2026-12-18.md.
   - Compare specific documentation claims with implementation and accepted contracts; use commit history only to locate possible drift, preserve historical reasons and uncertainty, and do not infer ADR edits or monitoring authority from a drift check.
   - Evolve accepted specifications through the existing canonical record, including external issue systems when designated; record behavior, acceptance and boundary deltas, allow accepted in-iteration scope changes, keep deferred ideas inactive and distinguish approval from implementation or rollout evidence without mandatory new files, version schemes, external writes or cross-turn approval.
   - Keep staged secret screening path-only with external diff/textconv disabled and explicit heuristic limits; quote CI input as data and verify deployment-target semantics separately, including rejecting options and subcommands. Preserve project-native tools and authority while fixing examples; record the complete range and independent checks in reviews/2026-11-16.md.

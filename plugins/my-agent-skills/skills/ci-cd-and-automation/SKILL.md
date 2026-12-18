@@ -71,9 +71,9 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -118,8 +118,8 @@ jobs:
           --health-retries 5
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -142,8 +142,8 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -154,7 +154,7 @@ jobs:
         run: npm run build
       - name: Run E2E tests
         run: npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: playwright-report
@@ -194,17 +194,22 @@ Build error → Agent checks config and dependencies
 
 ### Preview Deployments
 
-Every PR gets a preview deployment for manual testing:
+Use a trusted, approved revision for credentialed previews. Keep secrets away from untrusted PR code. Both deployment snippets assume a provisioned, project-approved Vercel CLI with [environment authentication](https://vercel.com/docs/cli/global-options) and the verified project context. Insert the project’s pinned CLI setup and project selection before the credentialed step. Configure required reviewers for the protected environments.
 
 ```yaml
-# Deploy preview on PR (Vercel/Netlify/etc.)
+# Only after review and environment approval
 deploy-preview:
   runs-on: ubuntu-latest
+  environment: protected-preview
   if: github.event_name == 'pull_request'
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
     - name: Deploy preview
-      run: npx vercel --token=${{ secrets.VERCEL_TOKEN }}
+      env:
+        VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      run: |
+        : "${VERCEL_TOKEN:?Missing deployment credential}"
+        vercel
 ```
 
 ### Feature Flags
@@ -265,18 +270,21 @@ on:
 jobs:
   rollback:
     runs-on: ubuntu-latest
+    environment: protected-production
     steps:
       - name: Rollback deployment
         shell: bash
         env:
           VERSION: ${{ inputs.version }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           # Pass the verified target as data, without interpolating it into the script.
           if [[ ! "$VERSION" =~ ^dpl_[A-Za-z0-9]+$ ]]; then
             printf '%s\n' 'Expected a verified deployment ID' >&2
             exit 1
           fi
-          npx vercel rollback "$VERSION"
+          : "${VERCEL_TOKEN:?Missing rollback credential}"
+          vercel rollback "$VERSION"
 ```
 
 ## Environment Management
@@ -343,8 +351,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npm run lint
@@ -352,8 +360,8 @@ jobs:
   typecheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npx tsc --noEmit
@@ -361,8 +369,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: '22', cache: 'npm' }
       - run: npm ci
       - run: npm test -- --coverage

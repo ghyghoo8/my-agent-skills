@@ -2,6 +2,14 @@
 
 All notable downstream changes are recorded here.
 
+## [6.4.1] - 2026-12-18
+
+### Fixed
+
+- Qualify review evidence by revision and local edits, redact sensitive findings and distinguish new and existing worktree branches.
+- Update CI action examples and protect Vercel credentials. Preserve rollback target validation.
+- Separate URL prevalidation from connection-time SSRF defenses and distinguish WCAG 2.2 AA pointer target requirements from enhanced targets.
+
 ## [6.4.0] - 2026-11-16
 
 ### Added
